@@ -7,6 +7,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y tshark
+      - name: Install tshark
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y tshark
+          # Ubuntu ships an AppArmor profile for tshark that blocks reading files in
+          # most folders ("You don't have permission to read the file"). Unload it.
+          if [ -f /etc/apparmor.d/tshark ]; then sudo apparmor_parser -R /etc/apparmor.d/tshark; fi
       - run: pip install -r backend/requirements-dev.txt
       - run: cd backend && python -m pytest
