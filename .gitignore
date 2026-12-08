@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+*.db
+backend/static/*.map
+traffic-generator/cert.pem
+traffic-generator/key.pem
+*.json.out

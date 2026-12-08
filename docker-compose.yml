@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - analyses:/data   # keeps saved analyses across restarts
+    environment:
+      MAX_UPLOAD_MB: "200"
+
+volumes:
+  analyses:

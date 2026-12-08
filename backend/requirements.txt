@@ -1,0 +1,5 @@
+# Runtime: the analyzer itself needs only pydantic; the web server adds starlette + uvicorn.
+pydantic>=2.5
+starlette>=0.37
+uvicorn>=0.29
+python-multipart>=0.0.9
