@@ -1,5 +1,5 @@
 # PCAP API Traffic Analyzer
-
+![tests](https://github.com/Satendersanwal/pcap-analyzer/actions/workflows/tests.yml/badge.svg)
 Give it a packet capture (`.pcap` / `.pcapng`) and it tells you **which URLs were called, their request/response headers and bodies, and how often each URL was called**. It then goes further, in the direction an API security product needs: it **groups URLs into an API inventory** (`/users/1`, `/users/2` → `GET /users/{userId}` with inferred JSON schemas and auth type), **scans the traffic for security issues** (PII and secrets in responses, tokens in URLs, credentials over plain HTTP, unsigned JWTs, CORS and header misconfigurations, stack traces), and **exports an OpenAPI 3.0 spec**, a Postman collection or a HAR file. It ships as a CLI, a REST API and a web UI, with a reproducible sample capture.
 
 ![demo](docs/demo.gif)
